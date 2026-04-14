@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { Env } from './types';
 import { bearerAuth } from './lib/auth';
+import { adminHTML } from './admin';
 import configRoutes from './routes/config';
 import examRoutes from './routes/exams';
 import submissionRoutes from './routes/submissions';
@@ -18,6 +19,11 @@ app.onError((err, c) => {
 // Health check
 app.get('/', (c) => {
   return c.json({ status: 'ok', service: 'exam-grader-api' });
+});
+
+// Admin UI — static HTML testing harness
+app.get('/admin', (c) => {
+  return c.html(adminHTML);
 });
 
 // Config — no auth required
